@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>احلي هدية لاحلي حنون ❤️</title>
+  <!-- خط عربي أنيق من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ========== التنسيقات العامة والـ CSS ========== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #111e33, #081121); /* خلفية داكنة تناسب الأزرق */
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden; /* لمنع ظهور شريط التمرير أثناء تساقط القلوب */
+      position: relative;
+    }
+
+    /* ========== أنيميشن القلوب الزرقاء (جديد) ========== */
+    .heart-fall {
+      position: absolute;
+      background-color: #3b82f6; /* لون أزرق أساسي */
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      transform: rotate(-45deg);
+      position: absolute;
+      top: -20px; /* تبدأ من فوق الشاشة */
+      animation: fall linear infinite;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.7); /* تأثير إضاءة أزرق */
+      opacity: 0.8;
+      z-index: 1; /* خلف المحتوى الرئسي */
+    }
+
+    .heart-fall::before,
+    .heart-fall::after {
+      content: "";
+      background-color: #3b82f6;
+      border-radius: 50%;
+      position: absolute;
+      width: 15px;
+      height: 15px;
+    }
+
+    .heart-fall::before {
+      top: -7.5px;
+      left: 0;
+    }
+
+    .heart-fall::after {
+      top: 0;
+      right: -7.5px;
+    }
+
+    @keyframes fall {
+      0% {
+        top: -20px;
+        transform: translateX(0) rotate(-45deg);
+      }
+      20% {
+        transform: translateX(20px) rotate(-45deg);
+      }
+      40% {
+        transform: translateX(-20px) rotate(-45deg);
+      }
+      60% {
+        transform: translateX(10px) rotate(-45deg);
+      }
+      80% {
+        transform: translateX(-10px) rotate(-45deg);
+      }
+      100% {
+        top: 110vh; /* تنزل تحت الشاشة */
+        transform: translateX(0) rotate(-45deg);
+      }
+    }
+    /* ============================================== */
+
+    /* الحاوية الرئيسية */
+    .container {
+      position: relative;
+      z-index: 10; /* فوق القلوب المتساقطة */
+      width: 90%;
+      max-width: 650px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* كارت التصميم الزجاجي Glassmorphism */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05); /* زجاج أغمق قليلاً */
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 35px 25px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+      transition: all 0.5s ease;
+    }
+
+    .hidden {
+      display: none !important;
+      opacity: 0;
+    }
+
+    /* زرار الفتح والتفاعل (تم تعديل اللون للأزرق) */
+    .btn-glow {
+      background: linear-gradient(45deg, #2563eb, #3b82f6);
+      color: white;
+      border: none;
+      padding: 14px 38px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-top: 20px;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 30px rgba(37, 99, 235, 0.7);
+    }
+
+    /* شاشة الترحيب */
+    .gift-box-icon {
+      font-size: 80px;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    /* تأثير كتابة النص */
+    .typewriter-text {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: #e2e8f0;
+      min-height: 80px;
+      margin: 20px 0;
+    }
+
+    /* كروت الصور الـ 3D التفاعلية */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .flip-card {
+      background-transparent: true;
+      height: 170px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      border-radius: 16px;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .flip-card-front {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .flip-card-front img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .flip-card-back {
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6); /* تدرج أزرق */
+      color: white;
+      transform: rotateY(180deg);
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    /* مشغل الصوت الهادئ في الزاوية */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 18px;
+      border-radius: 30px;
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .music-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- حاوية القلوب المتساقطة (ستمتلئ بالـ JS) -->
+  <div id="hearts-container"></div>
+
+  <!-- مشغل الموسيقى -->
+  <audio id="bg-music" src="song.mp3" loop></audio>
+  <div class="music-control hidden" id="music-widget">
+    <span>🎵 الموسيقى شغالة</span>
+    <button class="music-btn" id="music-toggle">⏸️</button>
+  </div>
+
+  <div class="container">
+    
+    <!-- 1. شاشة الافتتاحية -->
+    <div id="welcome-screen" class="glass-card">
+      <div class="gift-box-icon" id="gift-icon">🎁</div>
+      <h1 style="font-size: 1.8rem; margin-bottom: 10px; color: #60a5fa;">حايلك رساله موت ف الطريق  ✨</h1>
+      <p style="color: #cbd5e1;"> شغلي الصوت اول حاجه بس كده </p>
+      <button class="btn-glow" id="start-btn">افتحي الهدية ❤️</button>
+    </div>
+
+    <!-- 2. شاشة المحتوى الرئيسي -->
+    <div id="main-content" class="glass-card hidden">
+      <!-- تم تعديل العبارة وعنوان الصفحة -->
+      <h2 style="color: #60a5fa; font-size: 1.6rem; margin-bottom: 10px;">ثانك يووووووووووو ❤️</h2>
+      
+      <!-- نص الرسالة التفاعلي -->
+      <div class="typewriter-text" id="typed-text"></div>
+
+      <!-- كروت الصور المقلوبة -->
+      <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 10px;">(هيجي وقت والكروت دي هيكون ليها فايده بس الصبرر يختي  😉)</p>
+      <div class="gallery-grid">
+        
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://picsum.photos/200/300?random=1" alt="ذكرى 1">
+            </div>
+            <div class="flip-card-back"> مش قولتلك هيجي وقت مش دلوقتي🧐</div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://picsum.photos/200/300?random=2" alt="ذكرى 2">
+            </div>
+            <div class="flip-card-back">  شكلك مش هتجيبيها لبر 😡</div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://picsum.photos/200/300?random=3" alt="ذكرى 3">
+            </div>
+            <div class="flip-card-back">شوفو شوفو البت مش بتسمع الكلام بردو 😒😒</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // ========== JavaScript والتفاعلات ==========
+
+    // 1. إنشاء قلوب زرقاء متساقطة برمجياً (جديد)
+    const heartsContainer = document.getElementById('hearts-container');
+    const numberOfHearts = 50; // عدد القلوب
+
+    function createHearts() {
+      for (let i = 0; i < numberOfHearts; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart-fall';
+        
+        // خصائص عشوائية لكل قلب
+        const size = Math.random() * 15 + 10; // حجم بين 10px و 25px
+        heart.style.width = `${size}px`;
+        heart.style.height = `${size}px`;
+        
+        // تعديل أحجام الـ pseudo-elements (الدوائر) لتتناسب مع حجم القلب العشوائي
+        const pseudoSize = size;
+        const pseudoOffset = size / 2;
+        
+        // إضافة ستايل ديناميكي للـ pseudo-elements الخاصة بهذا القلب تحديداً
+        const style = document.createElement('style');
+        style.innerHTML = `
+          .heart-fall:nth-child(${i+1})::before,
+          .heart-fall:nth-child(${i+1})::after {
+            width: ${pseudoSize}px;
+            height: ${pseudoSize}px;
+          }
+          .heart-fall:nth-child(${i+1})::before {
+            top: -${pseudoOffset}px;
+          }
+          .heart-fall:nth-child(${i+1})::after {
+            right: -${pseudoOffset}px;
+          }
+        `;
+        document.head.appendChild(style);
+
+        heart.style.left = `${Math.random() * 100}%`; // مكان أفقي عشوائي
+        heart.style.animationDuration = `${Math.random() * 5 + 5}s`; // سرعة سقوط عشوائية (5-10 ثواني)
+        heart.style.animationDelay = `${Math.random() * 5}s`; // تأخير بدء عشوائي
+        heart.style.opacity = Math.random() * 0.5 + 0.3; // شفافية عشوائية
+
+        heartsContainer.appendChild(heart);
+      }
+    }
+
+    // العناصر
+    const startBtn = document.getElementById('start-btn');
+    const giftIcon = document.getElementById('gift-icon');
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const mainContent = document.getElementById('main-content');
+    const bgMusic = document.getElementById('bg-music');
+    const musicWidget = document.getElementById('music-widget');
+    const musicToggle = document.getElementById('music-toggle');
+
+    // 2. نص الرسالة الكاملة (تم تعديلها قليلاً لتناسب السيم)
+    const messageText = "حبيت اعمل الرساله دي او الويب ده لان مش هعرف اديكي هدية للاسف ,رغم ان احنا بقالنا اقل من اسبوعين بنتكلم بس حبيت الكلام معاكي بطريقه غبيه ,بقيتي شخص قريب مني ف وقت قليل ينوووونه ❤️✨";
+    let textIndex = 0;
+
+    function typeWriter() {
+      if (textIndex < messageText.length) {
+        document.getElementById("typed-text").innerHTML += messageText.charAt(textIndex);
+        textIndex++;
+        setTimeout(typeWriter, 40); // سرعة كتابة كل حرف
+      }
+    }
+
+    // 3. فتح الهدية
+    function openGift() {
+      welcomeScreen.classList.add('hidden');
+      mainContent.classList.remove('hidden');
+      musicWidget.classList.remove('hidden');
+      
+      // تشغيل الموسيقى
+      bgMusic.play().catch(() => console.log("المتصفح منع التشغيل التلقائي"));
+      
+      // بدء إنشاء القلوب المتساقطة
+      createHearts();
+      
+      // بدء كتابة النص
+      setTimeout(typeWriter, 500);
+    }
+
+    startBtn.addEventListener('click', openGift);
+    giftIcon.addEventListener('click', openGift);
+
+    // 4. التحكم في الموسيقى
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.textContent = '⏸️';
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = '▶️';
+      }
+    });
+
+  </script>
+</body>
+</html>
